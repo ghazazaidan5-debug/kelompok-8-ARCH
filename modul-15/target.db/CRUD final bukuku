@@ -1,1 +1,33 @@
+USE db_bukuku_tidb;
+
+#cari pake Index
+SELECT id_barang, nama_barang, satuan, stok_minimal, jumlah_stok, kemasan_teks
+FROM barang
+WHERE kemasan_teks = 'karung';
+
+#auto_rendem
+INSERT INTO barang_masuk (no_nota, tanggal, id_pabrik, id_pengguna)
+VALUES ('INV-FINAL-15', '2026-12-12', 1, 2);
+
+#hasilnya
+SELECT id_masuk, no_nota, tanggal, id_pabrik, id_pengguna
+FROM barang_masuk
+WHERE no_nota = 'INV-FINAL-15';
+
+#update nota
+UPDATE barang_masuk
+SET tanggal = '2026-12-13'
+WHERE no_nota = 'INV-FINAL-15';
+
+#hasil update
+SELECT id_masuk, no_nota, tanggal
+FROM barang_masuk
+WHERE no_nota = 'INV-FINAL-15';
+
+#coba hapus
+DELETE FROM barang_masuk
+WHERE no_nota = 'INV-FINAL-15';
+
+#hasil hapus
+SELECT * FROM barang_masuk WHERE no_nota = 'INV-FINAL-15';
 
